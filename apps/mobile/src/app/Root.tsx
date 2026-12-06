@@ -35,27 +35,38 @@ export function Root(): ReactElement {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
   const reload = useCallback(async () => {
-    if (!(await api.hasSession())) {
-      setState({ kind: 'ready', stage: 'welcome' });
-      return;
+    try {
+      await load();
+    } catch (e) {
+      // Never stay on "Loading…": show what failed, with a way to try again.
+      console.error('[optiq] start-up failed', e);
+      const detail = e instanceof Error ? `: ${e.message.slice(0, 120)}` : '';
+      setState({ kind: 'error', message: `The app could not start${detail}.` });
     }
-    const me = await api.me();
-    if (!me.ok) {
-      if (me.status === 401) setState({ kind: 'ready', stage: 'welcome' });
-      else setState({ kind: 'error', message: explain(me.error, me.message) });
-      return;
+
+    async function load(): Promise<void> {
+      if (!(await api.hasSession())) {
+        setState({ kind: 'ready', stage: 'welcome' });
+        return;
+      }
+      const me = await api.me();
+      if (!me.ok) {
+        if (me.status === 401) setState({ kind: 'ready', stage: 'welcome' });
+        else setState({ kind: 'error', message: explain(me.error, me.message) });
+        return;
+      }
+      const conn = me.data.onboarded ? await api.connection() : null;
+      setState({
+        kind: 'ready',
+        stage: stageFor({
+          signedIn: true,
+          onboarded: me.data.onboarded,
+          connected: conn?.ok === true && conn.data.connection !== null,
+          connectSkipped: (await secrets.get(SECRET.connectSkipped)) === 'yes',
+          notificationsAsked: (await secrets.get(SECRET.notificationsAsked)) === 'yes',
+        }),
+      });
     }
-    const conn = me.data.onboarded ? await api.connection() : null;
-    setState({
-      kind: 'ready',
-      stage: stageFor({
-        signedIn: true,
-        onboarded: me.data.onboarded,
-        connected: conn?.ok === true && conn.data.connection !== null,
-        connectSkipped: (await secrets.get(SECRET.connectSkipped)) === 'yes',
-        notificationsAsked: (await secrets.get(SECRET.notificationsAsked)) === 'yes',
-      }),
-    });
   }, [api]);
 
   useEffect(() => {

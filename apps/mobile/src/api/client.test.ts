@@ -168,4 +168,21 @@ describe('api client', () => {
     expect(await offline.me()).toMatchObject({ ok: false, status: 0, error: 'offline' });
     expect(await offline.hasSession()).toBe(true);
   });
+
+  it('returns an error instead of hanging when the phone itself fails', async () => {
+    const broken = createApi({
+      baseUrl: 'https://api.test',
+      http: async () => ({ status: 200, body: {} }),
+      store: memorySecretStore(),
+      device: async () => {
+        throw new Error('no device info');
+      },
+    });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await broken.signIn({ email: 'a@x.test', password: 'pw' })).toMatchObject({
+      ok: false,
+      status: 0,
+      error: 'phone_error',
+    });
+  });
 });

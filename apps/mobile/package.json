@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite",
+    "dev": "vite --host",
+    "dev:android": "cap run android --url http://localhost:5173 --forwardPorts 5173:5173",
     "typecheck": "tsc -p tsconfig.json",
-    "android:sync": "pnpm build && cap sync android"
+    "android:sync": "pnpm build && cap sync android",
+    "android:open": "cap open android"
   },
   "dependencies": {
     "@capacitor/android": "9.1.0",
