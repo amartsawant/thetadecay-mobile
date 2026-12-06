@@ -1,0 +1,31 @@
+{
+  "name": "thetadecay-mobile",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "audit": "pnpm audit --audit-level high",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit",
+    "phase0:build": "pnpm --filter @optiq/phase0 build",
+    "phase0:report": "tsx tools/phase0-report.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

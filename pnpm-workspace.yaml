@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages allowed to run install scripts (pnpm blocks all others by default).
+onlyBuiltDependencies:
+  - esbuild
+
+# @capacitor/cli 9.1.0 depends on tar 7, which has open high-severity advisories (fixed in 8).
+# The CLI is a build tool (it never ships in the app); this forces the fixed release line.
+# Drop this once @capacitor/cli depends on tar 8 itself.
+overrides:
+  tar: ^8.1.3
