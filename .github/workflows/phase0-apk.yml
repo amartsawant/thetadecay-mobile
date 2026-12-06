@@ -10,7 +10,7 @@ on:
       - 'packages/adapters/**'
       - '.github/workflows/phase0-apk.yml'
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'apps/phase0/**'
       - 'packages/adapters/**'
