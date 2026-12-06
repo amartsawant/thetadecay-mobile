@@ -1,0 +1,188 @@
+/* Sign-up and first-run screens (screen designs 1.1 to 1.7): one column, the main action at
+   the bottom, 48dp touch targets. */
+.flow {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) 24px calc(env(safe-area-inset-bottom) + 24px);
+  gap: 20px;
+}
+.flow-top {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+.flow-top .step {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.icon-button {
+  width: var(--touch);
+  height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.flow-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.button {
+  min-height: var(--touch);
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  padding: 0 18px;
+  font: var(--weight-bold) 15px var(--font);
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.button.secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.button.link {
+  background: none;
+  color: var(--link);
+}
+.button.danger {
+  background: var(--down-bg);
+  color: var(--down);
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+.field input {
+  min-height: var(--touch);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 0 14px;
+  font: var(--weight-medium) 15px var(--font);
+  background: var(--surface);
+  color: var(--text);
+}
+.field input:focus-visible,
+.button:focus-visible,
+.icon-button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.error {
+  color: var(--down);
+  font-size: 14px;
+  margin: 0;
+}
+.note {
+  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ok-note {
+  background: var(--mint);
+  color: var(--primary-ink);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.numbered {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.numbered li {
+  display: flex;
+  gap: 12px;
+}
+.numbered .n {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--primary-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font: var(--weight-semibold) 14px var(--font);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  background: var(--mint);
+  border-color: var(--accent);
+  color: var(--primary-ink);
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  accent-color: var(--accent);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--weight-bold);
+  font-size: 18px;
+}
+.pill {
+  display: inline-block;
+  background: var(--mint);
+  color: var(--primary-ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+}
+.hero-title {
+  font-size: 30px;
+  line-height: 1.2;
+}
