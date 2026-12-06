@@ -3,6 +3,7 @@
 // sign-out, delete) calls reload(), which asks the server again.
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { createApi } from '../api/client';
+import { createDemoHttp } from '../api/demo';
 import { App } from '../App';
 import { deviceInfo } from '../native/device';
 import { http } from '../native/http';
@@ -14,7 +15,7 @@ import { Notifications } from '../screens/onboarding/Notifications';
 import { SignedOut } from '../screens/onboarding/Onboarding';
 import { explain } from '../screens/onboarding/parts';
 import { Setup } from '../screens/onboarding/Setup';
-import { API_URL } from './config';
+import { API_URL, DEMO } from './config';
 import { AppContext, type AppServices } from './context';
 
 type State =
@@ -22,19 +23,18 @@ type State =
 
 export function Root(): ReactElement {
   const api = useMemo(
-    () => createApi({ baseUrl: API_URL, http, store: secrets, device: () => deviceInfo(secrets) }),
+    () =>
+      createApi({
+        baseUrl: DEMO ? 'https://demo.invalid' : API_URL,
+        http: DEMO ? createDemoHttp(secrets) : http,
+        store: secrets,
+        device: () => deviceInfo(secrets),
+      }),
     [],
   );
   const [state, setState] = useState<State>({ kind: 'loading' });
 
   const reload = useCallback(async () => {
-    if (!API_URL) {
-      setState({
-        kind: 'error',
-        message: "This build doesn't know the Optiq server's address yet.",
-      });
-      return;
-    }
     if (!(await api.hasSession())) {
       setState({ kind: 'ready', stage: 'welcome' });
       return;

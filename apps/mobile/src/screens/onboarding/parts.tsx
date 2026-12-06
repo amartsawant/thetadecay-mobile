@@ -1,5 +1,6 @@
 // Small pieces shared by the sign-up screens: the top row with back and step, and errors.
 import type { ReactElement, ReactNode } from 'react';
+import { DEMO } from '../../app/config';
 
 export function FlowTop({
   onBack,
@@ -53,4 +54,14 @@ export function explain(error: string, message?: string): string {
     default:
       return message ?? 'Something went wrong. Please try again.';
   }
+}
+
+/** Shown while the app runs without a server, so nobody mistakes it for a real account. */
+export function DemoBanner(): ReactElement | null {
+  if (!DEMO) return null;
+  return (
+    <p className="note" role="note">
+      <b>Demo mode.</b> Any email and password works. Your account stays on this phone only.
+    </p>
+  );
 }

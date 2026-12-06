@@ -1,5 +1,6 @@
 // 1.2 Create your account, then "check your email" until the address is confirmed.
 import { useState, type FormEvent, type ReactElement } from 'react';
+import { DEMO } from '../../app/config';
 import { useApp } from '../../app/context';
 import { ErrorText, explain, FlowTop } from './parts';
 
@@ -10,7 +11,7 @@ export function SignUp({
   onBack: () => void;
   onSent: (email: string) => void;
 }): ReactElement {
-  const { api } = useApp();
+  const { api, reload } = useApp();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,6 +26,14 @@ export function SignUp({
     }
     setBusy(true);
     setError('');
+    if (DEMO) {
+      // Demo mode has no email to confirm: sign straight in.
+      const res = await api.signIn({ email: email.trim(), password });
+      if (res.ok) await reload();
+      else setError(explain(res.error, res.message));
+      setBusy(false);
+      return;
+    }
     const res = await api.signUp({ name: name.trim(), email: email.trim(), password });
     setBusy(false);
     if (res.ok) onSent(email.trim());

@@ -1,6 +1,6 @@
 // 1.1 Welcome and 1.7 How Optiq works. Paper trading only, said up front.
 import type { ReactElement } from 'react';
-import { FlowTop } from './parts';
+import { DemoBanner, FlowTop } from './parts';
 
 export function Welcome({
   onCreate,
@@ -14,6 +14,7 @@ export function Welcome({
   return (
     <section className="flow" aria-labelledby="welcome-title">
       <div className="brand">Optiq</div>
+      <DemoBanner />
       <div>
         <span className="pill">Paper trading only</span>
         <h1 id="welcome-title" className="hero-title">
