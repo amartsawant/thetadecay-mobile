@@ -130,7 +130,7 @@ describe('runner: strategies run on candles and land on the server exactly once'
       .filter(([, l]) => l.kind === 'margin_block' || l.kind === 'margin_release')
       .reduce((sum, [, l]) => sum + l.amountPaise, 0);
     expect(margin).toBe(0);
-  });
+  }, 30_000); // a whole simulated session: about 8s on CI
 
   it('gives the same records when the app is killed at every kind of step', async () => {
     const reference = summary(await runDay());
