@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/android
+**/.env
+**/.env.*
+.git
+docs
+tools
+tests
+apps/mobile
+apps/phase0
+packages/engine
+packages/adapters
