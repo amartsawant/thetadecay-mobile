@@ -55,6 +55,7 @@ export async function testApp(options: { limiter?: RateLimiter } = {}): Promise<
       limiter: options.limiter ?? memoryLimiter(),
       apiUrl: API_URL,
       googleEnabled: false,
+      allowDevelopment: true,
       now: () => clock.ms ?? Date.now(),
     },
     onRoute: (r) => {

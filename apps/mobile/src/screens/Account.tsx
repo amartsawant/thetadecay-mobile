@@ -7,12 +7,13 @@ import { useApp } from '../app/context';
 import { wipeSecrets } from '../native/device';
 import { SECRET } from '../native/secure';
 import { formatRupees } from '../onboarding/money';
+import { runStatusText } from '../run/status-text';
 import { DataCheck } from './DataCheck';
 import { Connect } from './onboarding/Connect';
 import { DemoBanner, ErrorText, explain } from './onboarding/parts';
 
 export function Account(): ReactElement {
-  const { api, store, reload } = useApp();
+  const { api, store, reload, runStatus, runHere } = useApp();
   const [me, setMe] = useState<MeResponse | null>(null);
   const [conn, setConn] = useState<DataConnectionResponse['connection']>(null);
   const [view, setView] = useState<'main' | 'connect' | 'delete' | 'check'>('main');
@@ -81,6 +82,17 @@ export function Account(): ReactElement {
         {conn ? (
           <button type="button" className="button link" onClick={() => void disconnect()}>
             Disconnect and remove the token from this phone
+          </button>
+        ) : null}
+      </div>
+      <div className="card fields" style={{ marginTop: 16 }}>
+        <p>
+          <b>Strategies</b>
+        </p>
+        <p className="small">{runStatusText(runStatus)}</p>
+        {runStatus.kind === 'other_phone' ? (
+          <button type="button" className="button secondary" onClick={runHere}>
+            Run them on this phone instead
           </button>
         ) : null}
       </div>

@@ -15,6 +15,7 @@ import { requireUser } from './http/require-user';
 import { meRoutes } from './me/routes';
 import { loggerOptions } from './observability/logger';
 import { onboardingRoutes } from './onboarding/routes';
+import { runRoutes } from './runs/routes';
 
 export type AccountDeps = {
   db: Kysely<Database>;
@@ -25,6 +26,8 @@ export type AccountDeps = {
   googleEnabled: boolean;
   /** The clock for tokens and sessions. Tests move it. */
   now?: () => number;
+  /** Development-only strategies (the test strategy) may be started. Never in production. */
+  allowDevelopment?: boolean;
 };
 
 export type ServerOptions = {
@@ -85,6 +88,11 @@ export function buildServer(options: ServerOptions): FastifyInstance {
     onboardingRoutes(app, account.db, auth);
     connectionRoutes(app, account.db, auth);
     accountRoutes(app, { db: account.db, limiter: account.limiter }, auth);
+    runRoutes(
+      app,
+      { db: account.db, allowDevelopment: account.allowDevelopment ?? false, now: account.now },
+      auth,
+    );
   }
   return app;
 }

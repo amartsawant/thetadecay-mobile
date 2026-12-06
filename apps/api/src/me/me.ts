@@ -1,5 +1,5 @@
 // The signed-in user's summary: profile, plan and limits, onboarding state.
-import { PLAN_LIMITS } from '@optiq/config';
+import { PLAN_LIMITS, runningCount, type InstanceStatus } from '@optiq/config';
 import type { MeResponse } from '@optiq/shared';
 import type { UserTx } from '../db/tenant';
 import { planOf } from './plan';
@@ -19,7 +19,10 @@ export async function loadMe(tx: UserTx, userId: string): Promise<MeResponse> {
     .selectFrom('ledger_entries')
     .select((eb) => eb.fn.sum<string>('amount_paise').as('total'))
     .where('user_id', '=', userId)
+    // Capital only: P&L, charges and margin lines are the fund's use of it, not its size.
+    .where('kind', 'in', ['opening_capital', 'correction'])
     .executeTakeFirst();
+  const statuses = await tx.selectFrom('runs').select('status').execute();
   const plan = planOf(user);
   const limits = PLAN_LIMITS[plan];
   return {
@@ -27,8 +30,7 @@ export async function loadMe(tx: UserTx, userId: string): Promise<MeResponse> {
     plan: {
       code: plan,
       maxRunning: limits.maxRunning,
-      // Strategies run from Phase 4; nothing can be running before then.
-      running: 0,
+      running: runningCount(statuses.map((r) => r.status as InstanceStatus)),
       indexes: limits.indexes === 'any' ? 'any' : [...limits.indexes],
       readyMadeOnly: limits.readyMadeOnly,
       changeCapital: limits.changeCapital,

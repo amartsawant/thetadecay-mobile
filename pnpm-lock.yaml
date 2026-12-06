@@ -102,6 +102,9 @@ importers:
       '@optiq/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@optiq/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@optiq/shared':
         specifier: workspace:*
         version: link:../../packages/shared

@@ -19,6 +19,7 @@
     "@fontsource-variable/manrope": "5.3.1",
     "@optiq/adapters": "workspace:*",
     "@optiq/config": "workspace:*",
+    "@optiq/engine": "workspace:*",
     "@optiq/shared": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",
