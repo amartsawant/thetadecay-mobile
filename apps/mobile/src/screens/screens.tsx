@@ -30,7 +30,7 @@ export const SCREENS: Record<TabId, () => ReactElement> = {
     <Placeholder
       title="Account"
       coming="Your profile, your data connection, paper capital and settings."
-      phase={2}
+      phase={8}
     />
   ),
 };

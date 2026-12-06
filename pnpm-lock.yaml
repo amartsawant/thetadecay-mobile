@@ -90,9 +90,15 @@ importers:
       '@capacitor/core':
         specifier: 9.1.0
         version: 9.1.0
+      '@capacitor/local-notifications':
+        specifier: 9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@fontsource-variable/manrope':
         specifier: 5.3.1
         version: 5.3.1
+      '@optiq/adapters':
+        specifier: workspace:*
+        version: link:../../packages/adapters
       '@optiq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -105,6 +111,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@capacitor/cli':
         specifier: 9.1.0
@@ -301,6 +310,11 @@ packages:
 
   '@capacitor/filesystem@9.0.0':
     resolution: {integrity: sha512-+vyUuzuWFpBAhzOUF1AbfX4BqnUhRZBRrIDyYsBMjwoW9Y9PgJ/4RXDVQTm8pADasdvpGV6qF9jMJgSV+/GXCg==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+
+  '@capacitor/local-notifications@9.0.0':
+    resolution: {integrity: sha512-yWewzHPjC/RK6Uw/plFL94p5mUCS9is3SdEhBXnqBnq7VPyzzTq+IhUR28iFeEWNpQFMuvuN0rQF4WKBuMTeNw==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
@@ -2125,6 +2139,10 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.1.0
       '@capacitor/synapse': 1.0.4
+
+  '@capacitor/local-notifications@9.0.0(@capacitor/core@9.1.0)':
+    dependencies:
+      '@capacitor/core': 9.1.0
 
   '@capacitor/share@9.0.2(@capacitor/core@9.1.0)':
     dependencies:

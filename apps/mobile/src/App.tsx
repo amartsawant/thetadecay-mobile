@@ -1,12 +1,13 @@
 // The app shell: the current tab's screen beside or above the tab navigation. The tab lives in
 // the location hash so a reload or a resume keeps the user where they were.
 import { App as NativeApp } from '@capacitor/app';
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
 import { NavBar } from './nav/NavBar';
 import { backAction, hashFor, tabFromHash, type TabId } from './nav/tabs';
 import { SCREENS } from './screens/screens';
 
-export function App(): ReactElement {
+/** `account` is the Account tab's screen, which needs the signed-in services. */
+export function App({ account }: { account?: ReactNode }): ReactElement {
   const [tab, setTab] = useState<TabId>(() => tabFromHash(window.location.hash));
 
   useEffect(() => {
@@ -29,9 +30,7 @@ export function App(): ReactElement {
   const Screen = SCREENS[tab];
   return (
     <div className="shell">
-      <main className="content">
-        <Screen />
-      </main>
+      <main className="content">{tab === 'account' && account ? account : <Screen />}</main>
       <NavBar current={tab} onSelect={(t) => (window.location.hash = hashFor(t))} />
     </div>
   );
