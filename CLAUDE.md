@@ -38,6 +38,9 @@ course changes.
 - Node 24 (Capacitor 9's CLI needs it), pnpm 10. `pnpm check` must pass before a PR (CI runs it).
 - `apps/mobile` is the app (Capacitor, React, Vite). Its app ID is a placeholder until amar
   names the app; it must change before the first Play upload.
+- `apps/api` is the app's server (Fastify, Postgres, Better Auth); see its README. Mobile only:
+  one account for the whole app, no website for now (amar, 6 Dec 2026). Its database tests
+  need `DATABASE_URL`.
 - `apps/phase0` is the Phase 0 data test app only.
 - `packages/engine`, `shared` and `config` were copied from the web app; see `packages/PROVENANCE.md`.
 - Android builds run in GitHub Actions (`Mobile APK`, `Phase 0 APK`); each APK is a run artifact.

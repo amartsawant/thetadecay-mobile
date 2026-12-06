@@ -2,6 +2,7 @@ export * from './health';
 export * from './log-redaction';
 export * from './error-reporting';
 export * from './api/account';
+export * from './api/mobile-auth';
 export * from './market';
 export * from './staleness';
 export * from './market-hours';

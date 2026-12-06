@@ -1,5 +1,5 @@
 # Runs on every pull request and every push to master: `pnpm check` (lint, format, typecheck,
-# tests including the hard-rules scan, audit).
+# tests including the hard-rules scan and the API's database tests, audit), then a boot test.
 name: CI
 
 on:
@@ -18,6 +18,22 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: optiq
+          POSTGRES_PASSWORD: optiq
+          POSTGRES_DB: optiq
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U optiq -d optiq" --health-interval 5s --health-timeout 3s
+          --health-retries 10
+    env:
+      CI: 'true'
+      DATABASE_URL: postgres://optiq:optiq@localhost:5432/optiq
+      # A throwaway value for CI only. Real secrets live in the host's settings, never in the repo.
+      AUTH_SECRET: dev-only-ci-secret-0123456789abcdef0123
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -27,3 +43,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+
+      - name: Migrate the database
+        run: pnpm --filter @optiq/api db:migrate
+
+      - name: API boots and reports ready
+        run: |
+          pnpm --filter @optiq/api start &
+          ready=no
+          for i in $(seq 1 30); do curl -fs localhost:4000/health/ready && ready=yes && break; sleep 1; done
+          pkill -f "src/index.ts" || true
+          [ "$ready" = yes ] || { echo "API did not become ready"; exit 1; }
