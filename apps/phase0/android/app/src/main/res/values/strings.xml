@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Phase 0 data test</string>
+    <string name="title_activity_main">Phase 0 data test</string>
+    <string name="package_name">app.phase0.datatest</string>
+    <string name="custom_url_scheme">app.phase0.datatest</string>
+</resources>

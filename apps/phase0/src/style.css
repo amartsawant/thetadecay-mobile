@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #faf8f5;
+  color: #2d2a32;
+}
+main {
+  padding: 16px 16px 48px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 20px;
+  margin: 8px 0 4px;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.note {
+  font-size: 13px;
+  color: #5d5866;
+  margin: 0 0 12px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ece7e2;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+button {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #d9d2cb;
+  background: #fff;
+  font:
+    600 15px system-ui,
+    sans-serif;
+  margin: 4px 6px 4px 0;
+}
+button.primary {
+  background: #9fd5c5;
+  border-color: #9fd5c5;
+  color: #1f4a3d;
+}
+button:disabled {
+  opacity: 0.5;
+}
+input,
+select {
+  min-height: 44px;
+  font-size: 15px;
+  border: 1px solid #d9d2cb;
+  border-radius: 10px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+input {
+  width: 100%;
+  margin: 6px 0;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  background: #f5f3f0;
+  padding: 10px;
+  border-radius: 10px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.status {
+  font-size: 14px;
+  margin: 6px 0;
+}

@@ -1,0 +1,55 @@
+# Builds the Phase 0 test app as a debug APK and attaches it to the run as an artifact
+# ("phase0-apk"), so it can be downloaded and installed on a test phone. Debug builds only:
+# this app is never uploaded to Play, and no signing keys live in the repo or in CI.
+name: Phase 0 APK
+
+on:
+  pull_request:
+    paths:
+      - 'apps/phase0/**'
+      - 'packages/adapters/**'
+      - '.github/workflows/phase0-apk.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'apps/phase0/**'
+      - 'packages/adapters/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase0-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      # The runner image ships the Android SDK (ANDROID_HOME); Gradle fetches the platform it needs.
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - run: pnpm install --frozen-lockfile
+      - name: Build the web part and copy it into the Android project
+        working-directory: apps/phase0
+        run: pnpm build && pnpm exec cap sync android
+      - name: Build the debug APK
+        working-directory: apps/phase0/android
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase0-apk
+          path: apps/phase0/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
