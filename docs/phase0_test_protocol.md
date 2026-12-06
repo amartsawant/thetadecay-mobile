@@ -18,13 +18,13 @@ What to run on the test phones, and when. The app is `apps/phase0` ("Phase 0 dat
 
 ## Each market day (about 2 weeks, including one Nifty expiry day)
 
-| When (IST)                | Do                                                                                                                                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| When (IST)                | Do                                                                                                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Before 9:15 AM            | Open the app, choose a connection, tap **Start** under Live session. Leave the app open with the phone unplugged; the screen may turn off. Alternate webview and native sockets by day. |
-| Around 11 AM              | Tap **Candles: today and last 5 days**.                                                                                                                                                     |
-| 3:31 PM                   | The session stops by itself.                                                                                                                                                                |
-| 3:35 PM, 4:00 PM, 6:00 PM | Tap **After the close: are today's candles complete?**                                                                                                                                      |
-| Next morning before 9 AM  | Tap it once more, then **Show background runs** and **Export all results**, and share the file.                                                                                             |
+| Around 11 AM              | Tap **Candles: today and last 5 days**.                                                                                                                                                 |
+| 3:31 PM                   | The session stops by itself.                                                                                                                                                            |
+| 3:35 PM, 4:00 PM, 6:00 PM | Tap **After the close: are today's candles complete?**                                                                                                                                  |
+| Next morning before 9 AM  | Tap it once more, then **Show background runs** and **Export all results**, and share the file.                                                                                         |
 
 Battery saver: keep it off for the first week and on for the second, so the background job
 is measured both ways. On the expiry day, also tap **Expired contracts** after 6 PM.
