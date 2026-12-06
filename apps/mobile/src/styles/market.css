@@ -1,0 +1,59 @@
+/* Market data pieces: the index switch, check results, the option chain and the log. */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+.segmented button.on {
+  background: var(--mint);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.checks,
+.log {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.checks li {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+.checks li.ok b {
+  color: var(--up);
+}
+.checks li.bad b {
+  color: var(--down);
+}
+.chain {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  text-align: center;
+}
+.chain th,
+.chain td {
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.chain thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.chain tr.atm {
+  background: var(--zone);
+}
+.chain td.late {
+  color: var(--faint);
+}

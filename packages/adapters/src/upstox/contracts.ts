@@ -70,20 +70,21 @@ export function parseContracts(
   return { contracts, skipped };
 }
 
-/** Every listed option contract for an index (all expiries). */
-export async function optionContracts(
+/** The raw contract rows for an index (all expiries), straight from the response. */
+export async function fetchContractRows(
   transport: Transport,
   token: string,
   index: IndexCode,
-  keys: KeyMap,
-): Promise<{ contracts: OptionContract[]; skipped: number }> {
+): Promise<unknown[]> {
   const body = await getJson(
     transport,
     token,
     `/v2/option/contract?instrument_key=${enc(UNDERLYING[index])}`,
     'option contracts',
   );
-  return parseContracts(body, index, keys);
+  const list = listResponse.safeParse(body);
+  if (!list.success) throw new SourceError('option contracts: unexpected response shape', null);
+  return list.data.data;
 }
 
 const expiriesResponse = z.object({ data: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)) });

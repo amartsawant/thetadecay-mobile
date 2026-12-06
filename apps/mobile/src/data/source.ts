@@ -4,6 +4,7 @@
 import { CapacitorHttp } from '@capacitor/core';
 import {
   createDataSource,
+  type DataCache,
   type DataSource,
   type OpenSocket,
   type Transport,
@@ -54,8 +55,9 @@ const openSocket: OpenSocket = (url, events) => {
   return { send: (d) => ws.send(d), close: () => ws.close() };
 };
 
-export function dataSourceFor(token: string): DataSource {
-  return createDataSource('primary', { token, transport, openSocket });
+/** `cache` keeps the day's contract list on the phone (not secret; never the token). */
+export function dataSourceFor(token: string, cache?: DataCache): DataSource {
+  return createDataSource('primary', { token, transport, openSocket, cache });
 }
 
 function safeJson(text: string): unknown {

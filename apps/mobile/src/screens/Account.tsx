@@ -7,6 +7,7 @@ import { useApp } from '../app/context';
 import { wipeSecrets } from '../native/device';
 import { SECRET } from '../native/secure';
 import { formatRupees } from '../onboarding/money';
+import { DataCheck } from './DataCheck';
 import { Connect } from './onboarding/Connect';
 import { DemoBanner, ErrorText, explain } from './onboarding/parts';
 
@@ -14,7 +15,7 @@ export function Account(): ReactElement {
   const { api, store, reload } = useApp();
   const [me, setMe] = useState<MeResponse | null>(null);
   const [conn, setConn] = useState<DataConnectionResponse['connection']>(null);
-  const [view, setView] = useState<'main' | 'connect' | 'delete'>('main');
+  const [view, setView] = useState<'main' | 'connect' | 'delete' | 'check'>('main');
   const [error, setError] = useState('');
 
   async function load(): Promise<void> {
@@ -43,6 +44,7 @@ export function Account(): ReactElement {
     return <Connect onDone={() => void load().then(() => setView('main'))} />;
   }
   if (view === 'delete') return <DeleteAccount onCancel={() => setView('main')} />;
+  if (view === 'check') return <DataCheck onBack={() => setView('main')} />;
 
   return (
     <section className="screen" aria-labelledby="account-title">
@@ -90,6 +92,11 @@ export function Account(): ReactElement {
           Delete account
         </button>
       </div>
+      <p className="small" style={{ marginTop: 24 }}>
+        <button type="button" className="button link" onClick={() => setView('check')}>
+          Data check (testing)
+        </button>
+      </p>
     </section>
   );
 }

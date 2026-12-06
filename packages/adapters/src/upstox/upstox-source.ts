@@ -1,13 +1,20 @@
 // Builds the Upstox data source. Read-only: the Analytics token can only read market data,
 // and nothing here can place an order.
 import type { DataSource } from '../source';
-import { SourceError, spotKey, type IndexCode, type OpenSocket, type Transport } from '../types';
+import {
+  SourceError,
+  spotKey,
+  type DataCache,
+  type IndexCode,
+  type OpenSocket,
+  type Transport,
+} from '../types';
 import { intradayCandles, historicalCandles, expiredCandles } from './candles';
+import { contractsForDay } from './contract-cache';
 import {
   emptyKeyMap,
   expiredContracts,
   expiredExpiries,
-  optionContracts,
   UNDERLYING,
   type KeyMap,
 } from './contracts';
@@ -15,7 +22,14 @@ import { connectLive } from './live';
 import { masterSummary } from './master';
 import { lastPrices } from './quotes';
 
-export type UpstoxOptions = { token: string; transport: Transport; openSocket: OpenSocket };
+export type UpstoxOptions = {
+  token: string;
+  transport: Transport;
+  openSocket: OpenSocket;
+  /** Plain storage for the daily contract list; without it the list is fetched every time. */
+  cache?: DataCache;
+  now?: () => number;
+};
 
 function withSpots(keys: KeyMap): KeyMap {
   for (const index of Object.keys(UNDERLYING) as IndexCode[]) {
@@ -25,7 +39,12 @@ function withSpots(keys: KeyMap): KeyMap {
   return keys;
 }
 
-export function createUpstoxSource({ token, transport, openSocket }: UpstoxOptions): DataSource {
+/** The IST calendar date of an instant (YYYY-MM-DD). IST has no daylight saving. */
+const istDay = (ms: number): string => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
+
+export function createUpstoxSource(options: UpstoxOptions): DataSource {
+  const { token, transport, openSocket, cache } = options;
+  const now = options.now ?? Date.now;
   const live = withSpots(emptyKeyMap());
   const expired = emptyKeyMap();
 
@@ -57,7 +76,8 @@ export function createUpstoxSource({ token, transport, openSocket }: UpstoxOptio
       }
       return out;
     },
-    optionContracts: (index) => optionContracts(transport, token, index, live),
+    optionContracts: (index) =>
+      contractsForDay({ transport, token, index, istDay: istDay(now()), keys: live, cache }),
     masterSummary: () => masterSummary(transport),
     intradayCandles: async (appKey) => intradayCandles(transport, token, vendor(live, appKey)),
     historicalCandles: async (appKey, from, to) =>

@@ -1,6 +1,7 @@
 // The adapters package: market data sources behind one vendor-neutral interface.
 export type { DataSource } from './source';
 export * from './types';
+export { candleProblems, checkSource, nearStrikes, type ContractCheck } from './contract';
 export type { MasterSummary } from './upstox/master';
 import type { DataSource } from './source';
 import { createUpstoxSource, type UpstoxOptions } from './upstox/upstox-source';
