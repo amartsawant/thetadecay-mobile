@@ -11,7 +11,10 @@ export type DataSource = {
   /** One read-only call that proves the token works; returns the index's last price. */
   checkToken: (index: IndexCode) => Promise<{ spotPaise: number }>;
   lastPrices: (appKeys: readonly string[]) => Promise<Map<string, number>>;
-  optionContracts: (index: IndexCode) => Parsed<{ contracts: OptionContract[] }>;
+  /** Today's contracts, all expiries. fromCache says whether today's cached list was used. */
+  optionContracts: (
+    index: IndexCode,
+  ) => Parsed<{ contracts: OptionContract[]; fromCache: boolean }>;
   masterSummary: () => Promise<MasterSummary>;
   intradayCandles: (appKey: string) => Parsed<{ candles: Candle[] }>;
   historicalCandles: (appKey: string, from: string, to: string) => Parsed<{ candles: Candle[] }>;

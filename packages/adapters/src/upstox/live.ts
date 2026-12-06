@@ -69,19 +69,28 @@ export async function connectLive(
   const vendorKeys = appKeys.flatMap((k) => keys.toVendor.get(k) ?? []);
   return new Promise<LiveConnection>((resolve, reject) => {
     let opened = false;
+    const send = (method: 'sub' | 'unsub', keysToSend: readonly string[]): void => {
+      for (let i = 0; i < keysToSend.length; i += CHUNK) {
+        const message = {
+          guid: `${method}-${Date.now()}-${i}`,
+          method,
+          data: { mode: 'ltpc', instrumentKeys: keysToSend.slice(i, i + CHUNK) },
+        };
+        // Upstox wants the subscribe request as a binary frame.
+        socket.send(new TextEncoder().encode(JSON.stringify(message)));
+      }
+    };
+    const toVendor = (list: readonly string[]): string[] =>
+      list.flatMap((k) => keys.toVendor.get(k) ?? []);
     const socket = openSocket(url, {
       onOpen: () => {
         opened = true;
-        for (let i = 0; i < vendorKeys.length; i += CHUNK) {
-          const message = {
-            guid: `sub-${Date.now()}-${i}`,
-            method: 'sub',
-            data: { mode: 'ltpc', instrumentKeys: vendorKeys.slice(i, i + CHUNK) },
-          };
-          // Upstox wants the subscribe request as a binary frame.
-          socket.send(new TextEncoder().encode(JSON.stringify(message)));
-        }
-        resolve({ close: () => socket.close() });
+        send('sub', vendorKeys);
+        resolve({
+          subscribe: (more) => send('sub', toVendor(more)),
+          unsubscribe: (less) => send('unsub', toVendor(less)),
+          close: () => socket.close(),
+        });
       },
       onMessage: (data) => {
         events.onMessageBytes(data.byteLength);

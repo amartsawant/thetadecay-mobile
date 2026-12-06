@@ -61,7 +61,24 @@ export type LiveEvents = {
   onClose: (detail: string) => void;
 };
 
-export type LiveConnection = { close: () => void };
+export type LiveConnection = {
+  /** Adds instruments to the open connection. Unknown keys are ignored. */
+  subscribe: (appKeys: readonly string[]) => void;
+  /** Stops updates for instruments on the open connection. */
+  unsubscribe: (appKeys: readonly string[]) => void;
+  close: () => void;
+};
+
+/**
+ * Plain storage the adapter may use for data that is not secret (the daily contract list).
+ * Never the token: that lives only in the phone's secure store.
+ */
+export type DataCache = {
+  read: (name: string) => Promise<string | null>;
+  write: (name: string, value: string) => Promise<void>;
+  remove: (name: string) => Promise<void>;
+  names: () => Promise<string[]>;
+};
 
 /** A failure the app can show and log. The message never holds a token or a URL. */
 export class SourceError extends Error {
