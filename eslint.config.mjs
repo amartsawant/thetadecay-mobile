@@ -20,7 +20,7 @@ export default tseslint.config(
   },
   {
     // The phone app runs in the Android webview.
-    files: ['apps/phase0/src/**'],
+    files: ['apps/phase0/src/**', 'apps/mobile/src/**'],
     languageOptions: { globals: { ...globals.browser } },
   },
   {

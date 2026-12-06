@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Optiq</string>
+    <string name="title_activity_main">Optiq</string>
+    <string name="package_name">app.placeholder.optiqmobile</string>
+    <string name="custom_url_scheme">app.placeholder.optiqmobile</string>
+</resources>

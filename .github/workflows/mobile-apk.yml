@@ -1,0 +1,56 @@
+# Builds the mobile app as a debug APK and attaches it to the run as an artifact
+# ("mobile-apk"), so it can be installed on the test phones. Debug builds only until the
+# Play release work in Phase 9; no signing keys live in the repo or in CI.
+name: Mobile APK
+
+on:
+  pull_request:
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/**'
+      - '.github/workflows/mobile-apk.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      # The runner image ships the Android SDK (ANDROID_HOME); Gradle fetches the platform it needs.
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - run: pnpm install --frozen-lockfile
+      - name: Build the web part and copy it into the Android project
+        working-directory: apps/mobile
+        run: pnpm build && pnpm exec cap sync android
+      - name: Build the debug APK
+        working-directory: apps/mobile/android
+        # Only the app module, as in the Phase 0 workflow (plugins' own AARs are not needed).
+        run: ./gradlew --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-apk
+          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
