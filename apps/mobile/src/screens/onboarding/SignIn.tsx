@@ -1,7 +1,7 @@
 // Sign in with email and password, and "forgot password" (the reset link opens in a browser).
 import { useState, type FormEvent, type ReactElement } from 'react';
 import { useApp } from '../../app/context';
-import { ErrorText, explain, FlowTop } from './parts';
+import { DemoBanner, ErrorText, explain, FlowTop } from './parts';
 
 export function SignIn({
   onBack,
@@ -33,6 +33,7 @@ export function SignIn({
     <form className="flow" onSubmit={(e) => void submit(e)} aria-labelledby="signin-title">
       <FlowTop onBack={onBack} />
       <h1 id="signin-title">Sign in</h1>
+      <DemoBanner />
       <div className="fields">
         <label className="field">
           Email

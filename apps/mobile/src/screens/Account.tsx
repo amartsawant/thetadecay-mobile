@@ -8,7 +8,7 @@ import { wipeSecrets } from '../native/device';
 import { SECRET } from '../native/secure';
 import { formatRupees } from '../onboarding/money';
 import { Connect } from './onboarding/Connect';
-import { ErrorText, explain } from './onboarding/parts';
+import { DemoBanner, ErrorText, explain } from './onboarding/parts';
 
 export function Account(): ReactElement {
   const { api, store, reload } = useApp();
@@ -47,6 +47,7 @@ export function Account(): ReactElement {
   return (
     <section className="screen" aria-labelledby="account-title">
       <h1 id="account-title">Account</h1>
+      <DemoBanner />
       <ErrorText>{error}</ErrorText>
       {me ? (
         <div className="card fields">
