@@ -8,9 +8,19 @@ import { SECRET, type SecretStore } from './secure';
 export async function installId(store: SecretStore): Promise<string> {
   const existing = await store.get(SECRET.installId);
   if (existing) return existing;
-  const id = crypto.randomUUID();
+  const id = randomId();
   await store.set(SECRET.installId, id);
   return id;
+}
+
+/** crypto.randomUUID is missing from older Android WebViews, so fall back to random bytes. */
+function randomId(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = ((b[6] ?? 0) & 0x0f) | 0x40;
+  b[8] = ((b[8] ?? 0) & 0x3f) | 0x80;
+  const hex = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export async function deviceInfo(store: SecretStore): Promise<DeviceInfo> {

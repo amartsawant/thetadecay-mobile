@@ -103,7 +103,15 @@ export function createApi(deps: ApiDeps) {
     return null;
   }
 
-  async function call<S extends z.ZodType>(
+  function call<S extends z.ZodType>(
+    method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+    path: string,
+    o: CallOptions<S>,
+  ): Promise<ApiResult<z.infer<S>>> {
+    return guard(() => callUnguarded(method, path, o));
+  }
+
+  async function callUnguarded<S extends z.ZodType>(
     method: 'GET' | 'POST' | 'PUT' | 'DELETE',
     path: string,
     o: CallOptions<S>,
@@ -138,13 +146,15 @@ export function createApi(deps: ApiDeps) {
       call('GET', '/v1/auth/options', { schema: signInOptionsResponseSchema, auth: false }),
     signUp: (body: { name: string; email: string; password: string }) =>
       call('POST', '/v1/auth/sign-up', { body, schema: okSchema, auth: false }),
-    signIn: async (body: { email: string; password: string }) =>
-      signedIn(
-        await call('POST', '/v1/auth/sign-in', {
-          body: { ...body, device: await deps.device() },
-          schema: signInResponseSchema,
-          auth: false,
-        }),
+    signIn: (body: { email: string; password: string }) =>
+      guard(async () =>
+        signedIn(
+          await call('POST', '/v1/auth/sign-in', {
+            body: { ...body, device: await deps.device() },
+            schema: signInResponseSchema,
+            auth: false,
+          }),
+        ),
       ),
     resendVerification: (email: string) =>
       call('POST', '/v1/auth/resend-verification', {
@@ -154,11 +164,12 @@ export function createApi(deps: ApiDeps) {
       }),
     forgotPassword: (email: string) =>
       call('POST', '/v1/auth/forgot-password', { body: { email }, schema: okSchema, auth: false }),
-    signOut: async () => {
-      const res = await call('POST', '/v1/auth/sign-out', { schema: empty, auth: true });
-      await saveSession(null);
-      return res;
-    },
+    signOut: () =>
+      guard(async () => {
+        const res = await call('POST', '/v1/auth/sign-out', { schema: empty, auth: true });
+        await saveSession(null);
+        return res;
+      }),
     /** Forgets the session on this phone without calling the server (after deletion). */
     forget: () => saveSession(null),
     me: () => call('GET', '/v1/me', { schema: meResponseSchema, auth: true }),
@@ -181,6 +192,26 @@ export function createApi(deps: ApiDeps) {
 }
 
 export type Api = ReturnType<typeof createApi>;
+
+/**
+ * Turns anything that throws on the phone (secure storage, device info, a bug) into an error
+ * result, so a screen always shows a message instead of waiting forever. The message names
+ * the failure for debugging; none of these errors carry a token or other secret.
+ */
+async function guard<T>(run: () => Promise<ApiResult<T>>): Promise<ApiResult<T>> {
+  try {
+    return await run();
+  } catch (e) {
+    console.error('[optiq] app call failed', e);
+    const detail = e instanceof Error ? e.message.slice(0, 120) : '';
+    return {
+      ok: false,
+      status: 0,
+      error: 'phone_error',
+      message: `Something went wrong on this phone${detail ? `: ${detail}` : ''}. Please try again.`,
+    };
+  }
+}
 
 function safeJson(text: string): unknown {
   try {

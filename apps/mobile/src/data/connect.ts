@@ -16,7 +16,11 @@ export type ConnectDeps = {
 
 export type ConnectResult =
   | { ok: true; spotPaise: number; expiresOn: string }
-  | { ok: false; reason: 'empty' | 'rejected' | 'need_expiry' | 'server'; message: string };
+  | {
+      ok: false;
+      reason: 'empty' | 'rejected' | 'need_expiry' | 'phone' | 'server';
+      message: string;
+    };
 
 export async function connectDataToken(
   deps: ConnectDeps,
@@ -43,7 +47,15 @@ export async function connectDataToken(
       message: 'Enter the expiry date shown where you created the token.',
     };
   }
-  await deps.store.set(SECRET.dataToken, token);
+  try {
+    await deps.store.set(SECRET.dataToken, token);
+  } catch {
+    return {
+      ok: false,
+      reason: 'phone',
+      message: "Your token works, but this phone couldn't store it safely. Try again.",
+    };
+  }
   const saved = await deps.save({ source: 'primary', expiresOn });
   if (!saved.ok) {
     return {
