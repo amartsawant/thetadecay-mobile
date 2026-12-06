@@ -36,8 +36,12 @@ course changes.
 ## Working here
 
 - Node 24 (Capacitor 9's CLI needs it), pnpm 10. `pnpm check` must pass before a PR (CI runs it).
-- `apps/phase0` is the Phase 0 data test app only; the real app arrives in Phase 1.
-- Android builds run in GitHub Actions (`Phase 0 APK` workflow); the APK is a run artifact.
+- `apps/mobile` is the app (Capacitor, React, Vite). Its app ID is a placeholder until amar
+  names the app; it must change before the first Play upload.
+- `apps/phase0` is the Phase 0 data test app only.
+- `packages/engine`, `shared` and `config` were copied from the web app; see `packages/PROVENANCE.md`.
+- Android builds run in GitHub Actions (`Mobile APK`, `Phase 0 APK`); each APK is a run artifact.
+- Lowest Android version: Android 10 (minSdk 29), amar, 6 Dec 2026.
 - Plain functions and objects, files under ~300 lines, organised by feature, Zod at every edge,
   no `any`, money in integer paise, times stored in UTC and shown in IST.
 - New library: give a one-line reason in the PR. Database changes: forward-only migrations.

@@ -1,0 +1,118 @@
+/* Base type and the app shell. Width classes follow Android's window size classes:
+   compact (under 600dp) shows a bottom bar, 600dp and up a side rail. */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+h1 {
+  font-size: 24px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+p {
+  margin: 0 0 8px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 13px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* Shell: content above a bottom bar on phones. Safe-area insets keep clear of the
+   status bar and the gesture bar (Android 15 draws apps edge to edge). */
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 16px) var(--gutter) 24px;
+}
+.screen {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.nav {
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  min-width: var(--touch);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: var(--weight-semibold) 12px var(--font);
+  cursor: pointer;
+}
+.nav-item[aria-current='page'] {
+  color: var(--primary-ink);
+}
+.nav-item[aria-current='page'] svg {
+  background: var(--mint);
+  border-radius: 999px;
+  padding: 2px 12px;
+  box-sizing: content-box;
+}
+.nav-item:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -4px;
+}
+
+/* Medium and up: a navigation rail on the left. */
+@media (min-width: 600px) {
+  .shell {
+    flex-direction: row-reverse;
+  }
+  .nav {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 88px;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    padding: calc(env(safe-area-inset-top) + 16px) 0 env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  .nav-item {
+    flex: 0 0 auto;
+    min-height: 64px;
+  }
+  .content {
+    --gutter: 24px;
+  }
+}

@@ -59,6 +59,17 @@ describe('hard rules', () => {
     expect(files.filter((f) => broker.test(f.text)).map((f) => f.rel)).toEqual([]);
   });
 
+  it('the engine is pure: no clock, randomness, network, database or timers', () => {
+    const engine = files.filter(
+      (f) =>
+        f.rel.startsWith(path.join('packages', 'engine')) && !/(\.test|testing)\.ts$/.test(f.rel),
+    );
+    expect(engine.length).toBeGreaterThan(0);
+    const impure =
+      /Date\.now|new Date\(\)|Math\.random|performance\.now|setTimeout|setInterval|fetch\(|from '(node:|pg|kysely|ioredis|undici|ws|@capacitor)/;
+    expect(engine.filter((f) => impure.test(f.text)).map((f) => f.rel)).toEqual([]);
+  });
+
   it('the data token is never put in web storage or plain preferences', () => {
     const plain = /localStorage|sessionStorage|Preferences\.set|CapacitorKV\.set\([^)]*token/i;
     const offenders = files

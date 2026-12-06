@@ -1,0 +1,98 @@
+/* Optiq design tokens, copied from the web app (apps/web/styles/tokens.css at 8ef45a1):
+   warm off-white page, white cards, warm charcoal text, mint as the one brand colour, amber
+   and brick red only for states that need the user. Dark mode uses the same roles. */
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #f5f3f0;
+  --border: #ece7e2;
+  --border-strong: #e3dcd6;
+  --text: #2d2a32;
+  --muted: #6a6571;
+  --faint: #8c8891;
+  --primary: #9fd5c5;
+  --primary-hover: #8fcbb9;
+  --primary-ink: #1f4a3d;
+  --accent: #6bb7a5;
+  --chart: #4f9d8e;
+  --mint: #e3f4ee;
+  --zone: #ecf8f0;
+  --link: #2f6b5e;
+  --up: #2c6e4f;
+  --down: #a8403f;
+  --down-bg: #fde4e4;
+  --down-line: #f0c3bf;
+  --down-card: #fffafa;
+  --warn-bg: #fdf0cf;
+  --warn-ink: #7a5a12;
+  --warn-line: #f1d79a;
+  --warn-card: #fffdf5;
+  --warn-row: #fffbea;
+  --ce: #ebe6fa;
+  --ce-ink: #5b47a8;
+  --pe: #ffe7d6;
+  --pe-ink: #9a4a17;
+
+  /* Theme A, Soft mint (owner choice, 1 Dec 2026): soft shadows and a mint-washed hero card. */
+  --shadow: 0 1px 2px rgba(36, 33, 42, 0.04), 0 6px 24px rgba(36, 33, 42, 0.05);
+  --shadow-lift: 0 2px 4px rgba(36, 33, 42, 0.05), 0 12px 32px rgba(36, 33, 42, 0.08);
+  --hero: linear-gradient(135deg, #e8f6f0 0%, #f3faf7 45%, #ffffff 100%);
+  --hero-border: #d7eee5;
+
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --gutter: 16px;
+  /* Touch targets are at least 48dp (design doc, adaptive UI). */
+  --touch: 48px;
+
+  /* Typography: the one place for the font and its weights (owner decision 29 Nov 2026:
+     Manrope, light and elegant). The font files are imported in styles/fonts.ts. */
+  --font: 'Manrope Variable', Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 450;
+  --weight-semibold: 500;
+  --weight-strong: 550;
+  --weight-bold: 600;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141316;
+    --surface: #1c1b1f;
+    --surface-2: #26252a;
+    --border: #2f2d33;
+    --border-strong: #3b3940;
+    --text: #ecebef;
+    --muted: #a7a3ad;
+    --faint: #7d7983;
+    --primary: #6fbfa5;
+    --primary-hover: #82cbb3;
+    --primary-ink: #0c241c;
+    --accent: #6bb7a5;
+    --chart: #7fcab8;
+    --mint: #1d3a31;
+    --zone: #173129;
+    --link: #8fd6bd;
+    --up: #6fcf97;
+    --down: #f08a7e;
+    --down-bg: #3a1f1e;
+    --down-line: #5a2d2a;
+    --down-card: #221819;
+    --warn-bg: #3a3017;
+    --warn-ink: #f0d68a;
+    --warn-line: #5a4a20;
+    --warn-card: #221f15;
+    --warn-row: #2a2514;
+    --ce: #2c2745;
+    --ce-ink: #c3b6f5;
+    --pe: #3b2a1e;
+    --pe-ink: #f5b98c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --hero: linear-gradient(135deg, #1b2f29 0%, #1c1b1f 60%);
+    --hero-border: #2a4038;
+    color-scheme: dark;
+  }
+}
