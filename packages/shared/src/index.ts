@@ -3,6 +3,7 @@ export * from './log-redaction';
 export * from './error-reporting';
 export * from './api/account';
 export * from './api/mobile-auth';
+export * from './api/records';
 export * from './market';
 export * from './staleness';
 export * from './market-hours';

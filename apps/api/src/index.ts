@@ -40,6 +40,7 @@ const app = buildServer({
     limiter: postgresRateLimiter(db),
     apiUrl: env.API_URL,
     googleEnabled: google !== undefined,
+    allowDevelopment: env.NODE_ENV !== 'production',
   },
 });
 

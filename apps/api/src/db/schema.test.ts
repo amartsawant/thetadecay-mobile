@@ -14,6 +14,9 @@ const ALLOWED = {
   'auth_accounts.id_token': 'Google sign-in',
   'auth_accounts.access_token_expires_at': 'Google sign-in',
   'auth_accounts.refresh_token_expires_at': 'Google sign-in',
+  'run_orders.leg_key': "the engine's idempotency key of a paper order leg",
+  'run_orders.intent_key': "the engine's idempotency key of a decision",
+  'run_orders.instrument_key': "the app's own instrument name, like NIFTY:2026-12-08:24500:CE",
 };
 
 describe.skipIf(noDatabase)('database schema', () => {

@@ -14,6 +14,8 @@ import { Connect } from '../screens/onboarding/Connect';
 import { Notifications } from '../screens/onboarding/Notifications';
 import { SignedOut } from '../screens/onboarding/Onboarding';
 import { explain } from '../screens/onboarding/parts';
+import type { Runner, RunnerStatus } from '../run/runner';
+import { startRunner } from '../run/service';
 import { Setup } from '../screens/onboarding/Setup';
 import { API_URL, DEMO } from './config';
 import { AppContext, type AppServices } from './context';
@@ -73,7 +75,38 @@ export function Root(): ReactElement {
     void reload();
   }, [reload]);
 
-  const services: AppServices = useMemo(() => ({ api, store: secrets, reload }), [api, reload]);
+  // The strategy runner, once the user reaches the app itself (signed in and set up).
+  const [runStatus, setRunStatus] = useState<RunnerStatus>({ kind: 'idle' });
+  const [runner, setRunner] = useState<Runner | null>(null);
+  const inApp = state.kind === 'ready' && state.stage === 'app';
+  useEffect(() => {
+    if (!inApp) return;
+    let started: Runner | null = null;
+    let cancelled = false;
+    void startRunner(api, secrets, setRunStatus).then((r) => {
+      if (cancelled) r?.stop();
+      else {
+        started = r;
+        setRunner(r);
+      }
+    });
+    return () => {
+      cancelled = true;
+      started?.stop();
+      setRunner(null);
+      setRunStatus({ kind: 'idle' });
+    };
+  }, [inApp, api]);
+  const runHere = useCallback(() => {
+    if (!runner) return;
+    runner.stop();
+    void runner.start(true);
+  }, [runner]);
+
+  const services: AppServices = useMemo(
+    () => ({ api, store: secrets, reload, runStatus, runHere }),
+    [api, reload, runStatus, runHere],
+  );
 
   return (
     <AppContext.Provider value={services}>

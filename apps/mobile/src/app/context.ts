@@ -3,12 +3,17 @@
 import { createContext, useContext } from 'react';
 import type { Api } from '../api/client';
 import type { SecretStore } from '../native/secure';
+import type { RunnerStatus } from '../run/runner';
 
 export type AppServices = {
   api: Api;
   store: SecretStore;
   /** Reload the account from the server and move to the right step. */
   reload: () => Promise<void>;
+  /** Whether this phone runs the user's strategies now (Phase 4). */
+  runStatus: RunnerStatus;
+  /** Take over running from another phone. */
+  runHere: () => void;
 };
 
 export const AppContext = createContext<AppServices | null>(null);

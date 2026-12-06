@@ -9,6 +9,11 @@ import {
   meResponseSchema,
   onboardingConfigResponseSchema,
   onboardingResponseSchema,
+  recentRecordsResponseSchema,
+  recordsResponseSchema,
+  runLeaseResponseSchema,
+  runStatesResponseSchema,
+  type RecordsRequest,
   signInResponseSchema,
   signInOptionsResponseSchema,
   type AuthTokens,
@@ -186,6 +191,19 @@ export function createApi(deps: ApiDeps) {
         auth: true,
       }),
     removeConnection: () => call('DELETE', '/v1/data-connection', { schema: empty, auth: true }),
+    // Strategy runs (Phase 4): the lease, the state to carry on from, record writes, recent.
+    runLease: (takeOver = false) =>
+      call('POST', '/v1/runs/lease', {
+        body: { takeOver },
+        schema: runLeaseResponseSchema,
+        auth: true,
+      }),
+    releaseRunLease: () => call('DELETE', '/v1/runs/lease', { schema: empty, auth: true }),
+    runStates: () => call('GET', '/v1/runs/state', { schema: runStatesResponseSchema, auth: true }),
+    sendRecords: (body: RecordsRequest) =>
+      call('POST', '/v1/runs/records', { body, schema: recordsResponseSchema, auth: true }),
+    recentRecords: () =>
+      call('GET', '/v1/runs/recent', { schema: recentRecordsResponseSchema, auth: true }),
     deleteAccount: (body: { password?: string; confirm: 'DELETE' }) =>
       call('POST', '/v1/account/delete', { body, schema: empty, auth: true }),
   };
