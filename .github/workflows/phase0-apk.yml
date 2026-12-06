@@ -28,9 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -47,7 +47,9 @@ jobs:
         run: pnpm build && pnpm exec cap sync android
       - name: Build the debug APK
         working-directory: apps/phase0/android
-        run: ./gradlew --no-daemon assembleDebug
+        # Only the app: building every library's own AAR fails on the background runner plugin,
+        # which ships a local .aar (AGP refuses to bundle it into another AAR).
+        run: ./gradlew --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: phase0-apk
